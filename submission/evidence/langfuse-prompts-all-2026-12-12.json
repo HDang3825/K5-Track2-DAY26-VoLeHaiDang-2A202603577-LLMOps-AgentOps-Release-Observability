@@ -1,0 +1,58 @@
+[
+  {
+    "name": "logix-ops-triage",
+    "version": 1,
+    "type": "text",
+    "prompt": "Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:\ncategory, priority, escalate, summary.\ncategory là một trong: giao_tre, hang_hong, sai_dia_chi, hoan_tien, khac.\npriority là P1, P2 hoặc P3:\n- P1: sự cố nghiêm trọng, khẩn cấp, hàng hỏng nặng, mất hàng, hoặc khách hàng yêu cầu xử lý ngay.\n- P2: giao trễ, sai địa chỉ, hoặc yêu cầu hoàn tiền thông thường.\n- P3: thắc mắc nhẹ hoặc góp ý.\nescalate là true nếu priority là P1, hoặc khách hàng khiếu nại gay gắt / dọa hủy đơn / yêu cầu gặp quản lý; ngược lại là false.\nKhi ticket có mã đơn và cần biết trạng thái đơn, gọi tool lookup_order.\nChỉ trả về JSON hợp lệ, không giải thích thêm.",
+    "config": {
+      "model": "logix-mini",
+      "params": {
+        "temperature": 0.1,
+        "max_tokens": 256
+      },
+      "tools": [
+        {
+          "name": "lookup_order",
+          "description": "Tra trạng thái và lịch sử vận chuyển của một đơn hàng.",
+          "parameters": {
+            "order_id": "string"
+          }
+        }
+      ],
+      "digest": "sha256:7c20e6b2aa415afd"
+    },
+    "tags": [],
+    "labels": [
+      "production"
+    ],
+    "commitMessage": "v2 v2: clarify escalate and priority criteria in prompt, lower temperature to 0.1"
+  },
+  {
+    "name": "logix-ops-triage",
+    "version": 2,
+    "type": "text",
+    "prompt": "Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:\ncategory, priority, escalate, summary.\ncategory là một trong: giao_tre, hang_hong, sai_dia_chi, hoan_tien, khac.\npriority là P1, P2 hoặc P3:\n- P1: sự cố nghiêm trọng, khẩn cấp, hàng hỏng nặng, mất hàng, hoặc khách hàng yêu cầu xử lý ngay.\n- P2: giao trễ, sai địa chỉ, hoặc yêu cầu hoàn tiền thông thường.\n- P3: thắc mắc nhẹ hoặc góp ý.\nescalate là true nếu priority là P1, hoặc khách hàng khiếu nại gay gắt / dọa hủy đơn / yêu cầu gặp quản lý; ngược lại là false.\nKhi ticket có mã đơn và cần biết trạng thái đơn, gọi tool lookup_order.\nChỉ trả về JSON hợp lệ, không giải thích thêm.",
+    "config": {
+      "model": "logix-mini",
+      "params": {
+        "temperature": 1.3,
+        "max_tokens": 256
+      },
+      "tools": [
+        {
+          "name": "lookup_order",
+          "description": "Tra trạng thái và lịch sử vận chuyển của một đơn hàng.",
+          "parameters": {
+            "order_id": "string"
+          }
+        }
+      ],
+      "digest": "sha256:b3444210bd00c3e1"
+    },
+    "tags": [],
+    "labels": [
+      "latest"
+    ],
+    "commitMessage": "v3 Tăng độ sáng tạo cho phần summary gửi khách"
+  }
+]

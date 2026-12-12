@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T09:07:19+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 2,
+      "digest": "sha256:7c20e6b2aa415afd",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: clarify escalate and priority criteria in prompt, lower temperature to 0.1",
+      "created_at": "2026-12-12T09:12:32+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 3,
+      "digest": "sha256:b3444210bd00c3e1",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T09:13:00+00:00",
+      "langfuse_version": 2
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T09:07:19+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T09:12:41+00:00",
+      "reason": "release rel-8a049744f9 promoted"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T09:13:28+00:00",
+      "reason": "override INC-20261212: Sales yeu cau day hotfix gap trong dem"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T09:13:52+00:00",
+      "reason": "rollback: Regression nghiem trong: json_valid 85%, score tut 26.7% (INC-20261212)"
+    }
+  ]
+}
